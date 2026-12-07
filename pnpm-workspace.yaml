@@ -10,3 +10,8 @@ packages:
   - "components/**"
   # exclude packages that are inside test directories
   - "!**/test/**"
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
