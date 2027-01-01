@@ -4,7 +4,6 @@ import {
   routeAction$,
   routeLoader$,
   z,
-  zod$,
   type DocumentHead,
 } from "@builder.io/qwik-city";
 import styles from "./todolist.module.css";
@@ -19,17 +18,14 @@ export const useListLoader = routeLoader$(() => {
   return list;
 });
 
-export const useAddToListAction = routeAction$(
-  (item) => {
-    list.push(item);
-    return {
-      success: true,
-    };
-  },
-  zod$({
-    text: z.string().trim().min(1),
-  })
-);
+export const useAddToListAction = routeAction$((item, { fail }) => {
+  const result = z.object({ text: z.string().trim().min(1) }).safeParse(item);
+  if (!result.success) {
+    return fail(400, { errors: result.error.issues });
+  }
+  list.push(result.data);
+  return { success: true };
+});
 
 export default component$(() => {
   const list = useListLoader();
