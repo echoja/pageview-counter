@@ -15,3 +15,23 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+
+# GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g. Remove on January 2, 2027 (Seoul) after seven days.
+minimumReleaseAgeExclude:
+  - minimatch@11.0.26
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
+
+overrides:
+  # GHSA-r28c-9q8g-f849. Remove when the parent resolves a patched postcss without this pin.
+  'next>postcss@<=8.5.17': 8.5.35
+  # GHSA-wq5f-xc86-pv6w. Remove when the parent resolves a patched sharp without this pin.
+  'vite-imagetools>sharp@<0.35.5': 0.35.5
+  # GHSA-mrhx-c7xc-m3w5. Qwik City pins Zod 3.25.48. Use safeParse in the action because zod$ checks the removed z.Schema.
+  # Remove when Qwik City resolves Zod >=4.6.6 and its validation helper accepts Zod 4.
+  '@builder.io/qwik-city>zod@<4.6.6': 4.6.7
+  # GHSA-9j36-46c5-8qff. Remove when the parent resolves a patched css-what without this pin.
+  'css-what@>=3 <8.1.0': 8.1.0
+  # GHSA-67qx-9g9r-35qr. Remove when the parent resolves a patched domutils without this pin.
+  'domutils@>=2.8.0 <=4.0.2': 4.1.0
+  # GHSA-25qv-j4h4-x525. Remove when the parent resolves a patched ws without this pin.
+  'miniflare>ws@>=8 <8.23.4': 8.23.4

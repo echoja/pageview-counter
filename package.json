@@ -1,5 +1,5 @@
 {
-  "packageManager": "pnpm@12.24.0",
+  "packageManager": "pnpm@12.31.0",
   "name": "pageview-counter",
   "version": "0.0.0",
   "scripts": {
@@ -10,6 +10,6 @@
     "build:web": "turbo run build --filter=web..."
   },
   "devDependencies": {
-    "turbo": "^1.12.4"
+    "turbo": "^2.11.17"
   }
 }
